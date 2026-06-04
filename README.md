@@ -3,7 +3,7 @@
 - [Flask applications](#flask-applications)
 - [Who is this for?](#who-is-this-for)
 - [Special Thanks](#special-thanks)
-
+Fuck you fferd
 # Flask-React Template
 This is a template for python applications built with Flask and a React front end. If build right this will allow the use of database and models on python with movil and web support from the react side.
 
