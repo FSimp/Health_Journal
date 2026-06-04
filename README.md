@@ -1,27 +1,94 @@
-- [Flask-React Template](#flask-react-template)
-- [React Components](#react-components)
-- [Flask applications](#flask-applications)
-- [Who is this for?](#who-is-this-for)
-- [Special Thanks](#special-thanks)
-Fuck you fferd
-# Flask-React Template
-This is a template for python applications built with Flask and a React front end. If build right this will allow the use of database and models on python with movil and web support from the react side.
+# Health Journal 🌿
 
+A local-first daily health journal that helps you **correlate your behaviours and
+choices with how you actually feel** — your energy and mood. Log your day in a
+few seconds, then watch the dashboard reveal which habits track with feeling
+good (or bad).
 
-# React Components
-To modify the react components, go to `templates/static/src` where you can change the App.js file or the components folder. After that bundle the site using webpack so that it can be found in the `templates/public` folder. If you don't know how to use webpack go to the public folder and you can find a quick list of instructions there.
+- **Frontend:** React + Vite + Tailwind + [shadcn/ui](https://ui.shadcn.com) components, charts via Recharts
+- **Backend:** Flask REST API
+- **Storage:** a plain JSON file on disk (`backend/data/entries.json`) — your data persists across restarts and never leaves your machine
+- **One command to run everything.**
 
+---
 
-# Flask applications
-If you want to modify the backend you will need to know flask, luckly with this structure you can pretend that the bundled file is just normal html. To maintain the project stucture, work only in the `templates/apps` folder.
+## Quick start
 
+You need **Node 18+** and **Python 3.10+** installed. Then, from this folder:
 
-# Who is this for?
-I would recommend this sort of template if you are unfamiliar with javascript but know how to use python and flask/django or in the case that you have a project you want to build off of that is already implemented or has useful libraries in python but not in another more web friendly language.
+```bash
+npm run dev
+```
 
-If these points do not describe your situation or if you do not feel that this approach saves you a significant amount of work, I would recommend learning node.js for backend instead.
+That's it. The first run automatically:
 
-Although python works great in this situation, joining these kinds of applications and working between two languages with various libraries can be difficult to debug and maintain, especially between versions, and you may be better off in the long run if you work with a different backend.
+1. installs the frontend dependencies,
+2. creates a Python virtual environment and installs the backend dependencies,
+3. starts **both** servers together.
 
-# Special Thanks
-I was able to make and understand this template thanks to the following sites. The first is a [blog by eyong kevin](https://itnext.io/a-template-for-creating-a-full-stack-web-application-with-flask-npm-webpack-and-reactjs-be2294b111bd) about the same structure and a fairly good general explaination, and the second is a [video by Traversy Media](https://www.youtube.com/watch?v=deyxI-6C2u4) (youtuber) which has a great video about react, babel and webpack which helped out a lot.
+Then open **http://localhost:5173**.
+
+> Press `Ctrl+C` once to stop both the frontend and the backend.
+
+If you'd rather install dependencies up front without starting the app:
+
+```bash
+npm run setup
+```
+
+---
+
+## What it tracks
+
+**Outcomes** (the things we're trying to explain): **Energy** and **Mood**.
+
+**Behaviours / inputs** that plausibly drive them, grouped into four areas:
+
+| Body | Diet | Mind | Life |
+|------|------|------|------|
+| Sleep hours | Water | Stress | Social connection |
+| Sleep quality | Nutrition quality | Meditation | Time outdoors |
+| Exercise | Caffeine | Screen time | |
+| Weight (optional) | Alcohol | | |
+
+Plus a free-text **notes & symptoms** field for anything that doesn't fit a number.
+
+## Insights
+
+The **Insights** tab computes the [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient)
+between every behaviour and each outcome across all your entries, and ranks them
+by strength. It also charts your energy & mood over time. Correlation isn't
+causation — treat the strongest links as hypotheses worth testing on yourself.
+
+(You need at least 3 days of data before correlations appear.)
+
+---
+
+## Project layout
+
+```
+backend/            Flask API + file storage + correlation engine
+  app.py            REST endpoints
+  storage.py        atomic JSON file persistence
+  analytics.py      Pearson correlations + summary stats
+  data/             your entries.json lives here (git-ignored)
+frontend/           Vite + React + Tailwind + shadcn UI
+  src/components/   EntryForm, Dashboard, HistoryList + ui/ primitives
+  src/lib/          api client, metric definitions, helpers
+scripts/            zero-dependency Node launchers (dev / setup)
+```
+
+## API
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/api/entries` | list all entries |
+| POST | `/api/entries` | create/update an entry (one per date) |
+| DELETE | `/api/entries/<date>` | delete a day |
+| GET | `/api/insights` | summary stats + correlations |
+
+---
+
+_Note: the old Flask/Webpack template files (`templates/`, `run.py`,
+`configurations.py`) from the original repo are unrelated to this app and can be
+removed if you don't need them._
