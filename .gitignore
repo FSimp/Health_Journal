@@ -1,4 +1,15 @@
+# Python
 *__pycache__*
+.mypy_cache/
+backend/.venv/
+
+# Node
 *node_modules*
+frontend/dist/
+
+# Local journal data (this is YOUR data — keep it out of git)
+backend/data/
+
+# Legacy template build artifacts
 templates/public/bundle.js
 templates/public/index.html
